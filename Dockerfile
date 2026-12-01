@@ -7,9 +7,6 @@ COPY app/deno.json app/deno.lock app/package*.json /app
 RUN deno ci --prod --skip-types
 
 COPY app/ /app
-COPY tests-data/ /data
-
-ENV NODE_ENV="development"
 
 RUN deno task build:client
 RUN deno test -A
@@ -20,8 +17,6 @@ FROM denoland/deno AS production
 WORKDIR /app
 
 COPY --from=build app/ ./
-
-ENV NODE_ENV="production"
 
 VOLUME /data
 

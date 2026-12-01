@@ -132,7 +132,7 @@ if (process.env.ALLOW_ADMIN_ROUTES == "true") {
     app.post("/login", requestLogger, post_adminAPI_loginCheck);
     app.post("/admin/logout", requestLogger, post_adminAPI_logout);
 
-    app.use(["/admin", "/admin/*", "/css/admin.css"], identifyAuthorisedUser, requireAuth);
+    app.use(["/admin", /\/admin\/.*/, "/css/admin.css"], identifyAuthorisedUser, requireAuth);
 
     app.get("/css/admin.css", requestLogger, (_: Request, res: Response) => res.sendFile(import.meta.dirname + "/public/css/admin.css"));
     app.get("/admin", requestLogger, get_adminPage);
@@ -166,7 +166,7 @@ if (process.env.ALLOW_ADMIN_ROUTES == "true") {
     logger.info("/login, /admin routes NONFUNCTIONAL");
 }
 
-app.get("*", requestLogger, (req: Request, res: Response) => res.status(404).render("404", {url: req.url}));
+app.get(/.*/, requestLogger, (req: Request, res: Response) => res.status(404).render("404", {url: req.url}));
 
 let httpServer: Server | undefined = undefined;
 
